@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="rk512Canvas" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#19202B"/>
+      <stop offset="100%" stop-color="#0B0F15"/>
+    </linearGradient>
+    <linearGradient id="rk512Plate" x1="72" y1="56" x2="440" y2="456" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#253040"/>
+      <stop offset="50%" stop-color="#171E29"/>
+      <stop offset="100%" stop-color="#0E131B"/>
+    </linearGradient>
+    <linearGradient id="rk512Crimson" x1="100" y1="96" x2="412" y2="276" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EB212D"/>
+      <stop offset="60%" stop-color="#B3141C"/>
+      <stop offset="100%" stop-color="#7F0D13"/>
+    </linearGradient>
+    <linearGradient id="rk512Gold" x1="64" y1="64" x2="448" y2="448" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE694"/>
+      <stop offset="48%" stop-color="#E8B23A"/>
+      <stop offset="100%" stop-color="#9E6818"/>
+    </linearGradient>
+    <radialGradient id="rk512ReactorAura" cx="256" cy="312" r="144" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5CE1FF" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#0A7EA4" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#5CE1FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- App Icon Safe Backdrop -->
+  <rect width="512" height="512" rx="108" fill="url(#rk512Canvas)"/>
+
+  <!-- Subtle Blueprint Engineering Grid -->
+  <path d="M128 0V512M256 0V512M384 0V512M0 128H512M0 256H512M0 384H512" stroke="#5CE1FF" stroke-opacity="0.06" stroke-width="2"/>
+
+  <!-- Chamfered Octagon Armor Shield -->
+  <path d="M132 42H380L470 132V380L380 470H132L42 380V132L132 42Z" fill="url(#rk512Plate)" stroke="url(#rk512Gold)" stroke-width="14"/>
+
+  <!-- Inner Cyan HUD Bevel & Corner Reticles -->
+  <path d="M148 68H364L444 148V364L364 444H148L68 364V148L148 68Z" stroke="#5CE1FF" stroke-opacity="0.34" stroke-width="4"/>
+  <path d="M96 164V112H148M364 112H416V164M96 348V400H148M364 400H416V348" stroke="#E8B23A" stroke-opacity="0.6" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Stepped Armor Shoulder Flanks (Side Walls of Home-Shield) -->
+  <path d="M120 264L162 224V386L120 356V264Z" fill="#B3141C" fill-opacity="0.35" stroke="#E8B23A" stroke-opacity="0.55" stroke-width="3"/>
+  <path d="M392 264L350 224V386L392 356V264Z" fill="#B3141C" fill-opacity="0.35" stroke="#E8B23A" stroke-opacity="0.55" stroke-width="3"/>
+
+  <!-- Primary Home Roof + Iron Man Helmet V-Crest -->
+  <path d="M96 244L256 96L416 244L374 282L256 172L138 282L96 244Z" fill="url(#rk512Crimson)" stroke="url(#rk512Gold)" stroke-width="8" stroke-linejoin="round"/>
+  <!-- Upper Titanium Crest Ridge -->
+  <path d="M136 226L256 116L376 226" stroke="#FFE694" stroke-opacity="0.65" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Cyan Arc Reactor Ambient Glow -->
+  <circle cx="256" cy="312" r="142" fill="url(#rk512ReactorAura)"/>
+
+  <!-- Segmented Arc Reactor Housing -->
+  <circle cx="256" cy="312" r="102" fill="#0B111A" stroke="#5CE1FF" stroke-width="14"/>
+  <circle cx="256" cy="312" r="84" stroke="#E8B23A" stroke-opacity="0.65" stroke-width="5" stroke-dasharray="28 16"/>
+  <circle cx="256" cy="312" r="70" fill="#101A28" stroke="#5CE1FF" stroke-opacity="0.4" stroke-width="3"/>
+
+  <!-- Gold Horizontal Stabilizers -->
+  <line x1="126" y1="312" x2="154" y2="312" stroke="#E8B23A" stroke-width="12" stroke-linecap="round"/>
+  <line x1="358" y1="312" x2="386" y2="312" stroke="#E8B23A" stroke-width="12" stroke-linecap="round"/>
+  <line x1="256" y1="414" x2="256" y2="434" stroke="#5CE1FF" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- High-Contrast Rupee Emblem inside Reactor -->
+  <path d="M220 268H294M220 294H294M246 268C278 268 278 320 226 320L286 368" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

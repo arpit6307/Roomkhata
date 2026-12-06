@@ -1,0 +1,83 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function belongsToRoom(roomId) {
+      return isSignedIn() && userDoc().roomId == roomId;
+    }
+
+    function isRoomAdmin(roomId) {
+      return isSignedIn() &&
+        get(/databases/$(database)/documents/rooms/$(roomId)).data.adminUid == request.auth.uid;
+    }
+
+    // Legacy top-level cycles (kept readable/writable for initial migration)
+    match /cycles/{cycleId}/{document=**} {
+      allow read, write: if isSignedIn();
+    }
+    match /cycles/{cycleId} {
+      allow read, write: if isSignedIn();
+    }
+
+    // User profiles
+    match /users/{uid} {
+      allow read: if isSignedIn() && (request.auth.uid == uid || isRoomAdmin(resource.data.roomId));
+      allow create, update: if isSignedIn() && (
+        request.auth.uid == uid ||
+        (request.resource.data.roomId != null && isRoomAdmin(request.resource.data.roomId))
+      );
+      allow delete: if isSignedIn() && isRoomAdmin(resource.data.roomId);
+    }
+
+    // Multi-Room Namespace
+    match /rooms/{roomId} {
+      allow read: if belongsToRoom(roomId) || isRoomAdmin(roomId);
+      allow create: if isSignedIn() && request.resource.data.adminUid == request.auth.uid;
+      allow update, delete: if isRoomAdmin(roomId);
+
+      // Cycles & Expenses (Admin = full control; Member = read + add shared_shop/personal expenses)
+      match /cycles/{cycleId} {
+        allow read: if belongsToRoom(roomId);
+        allow create, delete: if isRoomAdmin(roomId);
+        allow update: if isRoomAdmin(roomId) || (
+          belongsToRoom(roomId) &&
+          request.resource.data.totalRent == resource.data.totalRent &&
+          request.resource.data.splitCount == resource.data.splitCount &&
+          request.resource.data.exitPool == resource.data.exitPool &&
+          request.resource.data.paymentStatus == resource.data.paymentStatus
+        );
+
+        match /expenses/{expId} {
+          allow read: if belongsToRoom(roomId);
+          allow create: if isRoomAdmin(roomId) || (
+            belongsToRoom(roomId) &&
+            request.resource.data.type in ['shared_shop', 'personal'] &&
+            request.resource.data.addedByUid == request.auth.uid
+          );
+          allow update, delete: if isRoomAdmin(roomId) || (
+            belongsToRoom(roomId) && resource.data.addedByUid == request.auth.uid
+          );
+        }
+
+        match /auditLogs/{logId} {
+          allow read, create: if belongsToRoom(roomId);
+          allow update, delete: if false;
+        }
+      }
+
+      // Real-Time Room Group Chat
+      match /messages/{msgId} {
+        allow read: if belongsToRoom(roomId);
+        allow create: if belongsToRoom(roomId) && request.resource.data.senderUid == request.auth.uid;
+        allow update, delete: if isRoomAdmin(roomId);
+      }
+    }
+  }
+}

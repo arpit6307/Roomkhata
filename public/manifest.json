@@ -1,0 +1,24 @@
+{
+  "name": "RoomKhata — Suit-Up Room Ledger",
+  "short_name": "RoomKhata",
+  "description": "Shared Room Rent, Expenses & Exit-Pool Ledger with Suit-Up HUD",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#10141B",
+  "background_color": "#10141B",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
